@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Clock</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      transition: background-color 1s ease;
+    }
+
+    .clock-container {
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      font-size: 5rem;
+      color: white;
+    }
+
+    .day {
+      background-color: #87ceeb; /* Sky blue */
+    }
+
+    .night {
+      background-color: #1c1c1c; /* Dark background */
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <h1 id="clock">00:00:00</h1>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      // Format to 2-digit
+      const format = (num) => (num < 10 ? "0" + num : num);
+
+      const timeString = `${format(hours)}:${format(minutes)}:${format(seconds)}`;
+      document.getElementById("clock").textContent = timeString;
+
+      const body = document.body;
+
+      if (hours >= 6 && hours < 18) {
+        // Day mode
+        body.classList.add("day");
+        body.classList.remove("night");
+      } else {
+        // Night mode
+        body.classList.add("night");
+        body.classList.remove("day");
+      }
+    }
+
+    // Update every second
+    setInterval(updateClock, 1000);
+    updateClock(); // Run once immediately
+  </script>
+</body>
+</html>
